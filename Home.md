@@ -1,12 +1,14 @@
 # Integration Testing using docker-compose
 
-Writing automated tests is a essencial part of the developer job but is not unusual to find codebases with little or no test coverage. Integration tests brings has even more challenges than unit tests to run in every developer machine and CI pipeline with same results.
+Writing automated tests is an essencial part of the developer job but is not unusual to find codebases with little or no test coverage. Integration tests brings has even more challenges than unit tests to run in every developer machine and CI pipeline with same results.
 
 ## What are Integration Tests?
 
-We are calling integration tests a specialized type of automated tests which software functionality are combined and tested as a group. It has the goal of verify that separately develop modules work together properly.
+We are calling integration tests a specialized type of automated tests which software functionality are combined and tested as a group. Integration tests (also called as service tests) are at the middle of the test pyramid and their purpose is to verify that separately develop modules work together properly.
 
-## Presenting the project (change the name)
+When writing unit 
+
+## Presenting the project (or a better title)
 
 ## Using docker and docker-compose
 
@@ -50,3 +52,8 @@ It also possible to expand the logs to see the details. If a test fail we can ta
 ![Detailed Tests results](https://raw.githubusercontent.com/luizhlelis/dotnet-docker-integration-test/master/docs/wiki-images/tests-results.png)
 
 ## Conclusion
+
+## References
+
+https://martinfowler.com/bliki/IntegrationTest.html
+https://engsoftmoderna.info/
