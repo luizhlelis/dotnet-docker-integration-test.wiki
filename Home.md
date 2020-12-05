@@ -6,8 +6,6 @@ Writing automated tests is an essencial part of the developer job but is not unu
 
 We are calling integration tests a specialized type of automated tests which software functionality are combined and tested as a group. Integration tests (also called as service tests) are at the middle of the test pyramid and their purpose is to verify that separately develop modules work together properly.
 
-When writing unit 
-
 ## Presenting the project (or a better title)
 
 ## Using docker and docker-compose
