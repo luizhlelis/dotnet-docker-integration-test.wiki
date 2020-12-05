@@ -19,6 +19,7 @@ To setup the workflow create a new file in the `.github/workflows` named `integr
 ```yml
 name: Tests
 
+# Run this workflow every time a new commit pushed to your master branch or a PR is created
 on:
   push:
     branches: [ master ]
@@ -35,3 +36,17 @@ jobs:
         working-directory: ./src
         run: docker-compose up --exit-code-from integration-tests integration-tests
 ```
+
+This action starts the integration-tests container with all dependences. The argument `--exit-code-from` uses the exit code of the selected service container as the result of the action.
+
+When the file is committed to the github repository the action will be available to be trigged at every commit to the master branch or when a PR to the master branch is created.
+
+To see the see the workflow results click **Actions**.
+
+![Viewing your workflow results](https://raw.githubusercontent.com/luizhlelis/dotnet-docker-integration-test/master/docs/wiki-images/show-actions.png)
+
+It also possible to expand the logs to see the details. If a test fail we can take a look at the results to troubleshoot.
+
+![Detailed Tests results](https://raw.githubusercontent.com/luizhlelis/dotnet-docker-integration-test/master/docs/wiki-images/tests-results.png)
+
+## Conclusion
