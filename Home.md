@@ -4,4 +4,4 @@ Writing automated tests is a essencial part of the developer job but not unusual
 
 ## What are Integration Tests?
 
-We are calling integration tests a specialized type of automated tests which software functionality are combined and tested as a group.
+We are calling integration tests a specialized type of automated tests which software functionality are combined and tested as a group. It has the goal of verify that separately develop modules work together properly.
