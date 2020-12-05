@@ -55,5 +55,5 @@ It also possible to expand the logs to see the details. If a test fail we can ta
 
 ## References
 
-https://martinfowler.com/bliki/IntegrationTest.html
-https://engsoftmoderna.info/
+* https://martinfowler.com/bliki/IntegrationTest.html
+* https://engsoftmoderna.info/
