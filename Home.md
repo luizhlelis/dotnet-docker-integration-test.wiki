@@ -6,4 +6,8 @@ Writing automated tests is a essencial part of the developer job but is not unus
 
 We are calling integration tests a specialized type of automated tests which software functionality are combined and tested as a group. It has the goal of verify that separately develop modules work together properly.
 
-## 
+## Presenting the project
+
+## Using docker and docker-compose
+
+## Setting up the CI
