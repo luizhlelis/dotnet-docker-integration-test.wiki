@@ -11,3 +11,27 @@ We are calling integration tests a specialized type of automated tests which sof
 ## Using docker and docker-compose
 
 ## Setting up the CI
+
+We are using the Github Actions to run the tests when any PR or modification at the `master` branch is done.
+
+To setup the workflow create a new file in the `.github/workflows` named `integration-tests.yml`
+
+```yml
+name: Tests
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      - name: Execute tests
+        working-directory: ./src
+        run: docker-compose up --exit-code-from integration-tests integration-tests
+```
