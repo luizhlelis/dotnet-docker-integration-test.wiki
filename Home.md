@@ -30,7 +30,7 @@ The `docker-compose` starts three containers: `timesheets-api`, `sql-server-data
   "AllowedHosts": "*"
 }
 ```
-as you can see, our application gonna point to localhost database when running locally, so we need to configure the database service in `docker-file` to expose the `1433` port and bind it in the host's same port:
+As you can see, our application will point to a localhost database when running, so we need to configure the database service in `docker-file` to expose the `1433` port and bind it in the host's same port:
 
 ```yml
 version: "3.4"
@@ -77,7 +77,7 @@ services:
     depends_on:
       - sql-server-database
 ```
-besides that, it's important to override the connection string to work on [containers network](https://docs.docker.com/network/), that was done in environment step of `integration-tests` and `timesheets-api`. We chose an approach that use only one `appsettings.json` and many overrides. That approach helps developers to stop spread `appsettings.json` along the code (which we consider a code smell) and even if the developer choose to use different `.env` files in `docker-compose` environment step, they are going to be centralized in the same place in the folder's hierarchy.
+Besides that, it's important to override the connection string to work on [containers network](https://docs.docker.com/network/), that was done in environment step of `integration-tests` and `timesheets-api`. We chose an approach that uses only one `appsettings.json` and many overrides. That approach helps developers to stop spread `appsettings.json` along the code (which we consider a code smell) and even if the developer choose to use different `.env` files in `docker-compose` environment step, they are going to be centralized in the same place in the folder's hierarchy.
 
 To run the project locally, if you want to debug in you favorite IDE for example, you only need to up sql server: `docker-compose up -d sql-server-database`. Otherwise, if you want to run as an environment as code approach, run in your bash: `docker-compose up -d timesheets-api`, that command will initialize the database (SqlServer) and the api on docker. Finally, if you want to run the integration tests, run this command: `docker-compose up integration-tests`, that command will up the .net 5.0 and sql server images, will run tests and in the end will down them.
 
