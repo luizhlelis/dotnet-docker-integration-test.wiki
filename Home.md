@@ -1,19 +1,19 @@
 # Integration Tests using docker-compose
 
-Writing automated tests is an essencial part of the developer job but is not unusual to find codebases with little or no test coverage. Comparing with unit tests, the integration tests brings even more challenges as get same results running in different OSs (different developer machines and CI pipelines). 
+Writing automated tests is an essencial part of the developer process but is not unusual to find codebases with little or no test coverage. Comparing to unit tests, the integration tests brings even more challenges as it gets same results running in different OSs (different developer machines and CI pipelines).
 
 ## What are Integration Tests?
 
-In this article we are considering integration tests as a specialized type of automated tests which software functionality are combined and tested as a group. Integration tests (also called as service tests) are at the middle of the test pyramid and their purpose is to verify that separately develop modules work together properly.
+In this article we are considering integration tests as a specialized type of automated tests where software functionality is combined and tested as a group. Integration tests (also called as service tests) are at the middle of the test pyramid and their purpose is to verify that separately develop modules work together properly.
 
 ## Integration tests in .NET 5
 
-The framework makes available nice possibilities in terms of integration tests. One of them is [EF Core In-Memory](https://docs.microsoft.com/en-us/ef/core/providers/in-memory/?tabs=dotnet-core-cli) which is a very good option and fits in different scenarios but doesn't reproduce exactly a database behavior. So if you're searching for an approach to use with different ORM's ([Entity Framework](https://docs.microsoft.com/en-us/ef/), [nhibernate](https://nhibernate.info/), [Dapper](https://stackexchange.github.io/Dapper/), etc.) or an approach that will bring to you different possibilities (as up an environment as code), we think `docker-compose` with integration tests approach will be very useful to you.
+The framework makes available great possibilities in terms of integration tests. One of them is [EF Core In-Memory](https://docs.microsoft.com/en-us/ef/core/providers/in-memory/?tabs=dotnet-core-cli) which is a very good option and fits in different scenarios but it doesn't reproduce exactly a database behavior. So if you're searching for an approach to use with different ORM's ([Entity Framework](https://docs.microsoft.com/en-us/ef/), [nhibernate](https://nhibernate.info/), [Dapper](https://stackexchange.github.io/Dapper/), etc.) or an approach that will bring you different possibilities (as up an environment as code), we think `docker-compose` with integration tests approach will be very useful to you.
 
 ## Using docker and docker-compose
 
-We choose a TimeSheet application as example to the present article. In that application, the employee of a fictional company will launch worked hours along the week. The api layers are divided by folders and there are only two `.csproj` files, one for api and other for tests.
-The `docker-compose` file could go up three containers: `timesheets-api`, `sql-server-database` and `integration-tests`. The first and third one are the same image (`dotnet/sdk:5.0`), `timesheets-api` to run the api inside the container and the `integration-tests` to go up, run tests and get down. Lastly, the `sql-server-database`, as the name says, works as the containerized database to run the api pointing to the database (environment as code), or as a test database, the image is a sql server (`mssql/server`). Bellow, important applications settings files, first the `appsettings.json`:
+We chose a TimeSheet application as example for this article. In that application, the employee of a fictional company will submit worked hours along the week. The API layers are separated by folders and there are only two `.csproj` files, one for api and other for tests.
+The `docker-compose` starts three containers: `timesheets-api`, `sql-server-database` and `integration-tests`. The first and third ones are the same image (`dotnet/sdk:5.0`), `timesheets-api` to run the api inside the container and the `integration-tests` to go up, run tests and get down. Lastly, the `sql-server-database`, as the name says, works as the containerized database to run the api pointing to the database (environment as code), or as a test database, the image is a sql server (`mssql/server`). Bellow, important applications settings files, first the `appsettings.json`:
 
 ```json
 {
