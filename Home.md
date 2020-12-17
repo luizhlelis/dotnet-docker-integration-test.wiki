@@ -8,7 +8,7 @@ In this article, we are considering integration tests as a specialized type of a
 
 ## Integration tests in .NET 5
 
-The framework makes available great possibilities in terms of integration tests. One of them is [EF Core In-Memory](https://docs.microsoft.com/en-us/ef/core/providers/in-memory/?tabs=dotnet-core-cli) which is a very good option and fits in different scenarios but it doesn't reproduce exactly a database behavior. So if you're searching for an approach to use with different ORM's ([Entity Framework](https://docs.microsoft.com/en-us/ef/), [nhibernate](https://nhibernate.info/), [Dapper](https://stackexchange.github.io/Dapper/), etc.) or an approach that will bring you different possibilities (as up an environment as code), we think `docker-compose` with integration tests approach will be very useful to you.
+The framework makes available great possibilities in terms of integration tests. One of them is [EF Core In-Memory](https://docs.microsoft.com/en-us/ef/core/providers/in-memory/?tabs=dotnet-core-cli) which is a very good option and fits in different scenarios but it doesn't reproduce exactly a database behavior. So if you're searching for an approach to use with different ORM's ([Entity Framework](https://docs.microsoft.com/en-us/ef/), [NHibernate](https://nhibernate.info/), [Dapper](https://stackexchange.github.io/Dapper/), etc.) or an approach that will bring you different possibilities (as up an environment as code), we think `docker-compose` with integration tests approach will be very useful to you.
 
 ## Using docker and docker-compose
 
