@@ -126,4 +126,4 @@ It is also possible to expand the logs to see the details. If a test fails we ca
 
 * https://martinfowler.com/bliki/IntegrationTest.html
 * https://engsoftmoderna.info/
-* https://martinfowler.com/articles/practical-test-pyramid.html
+* https://martinfowler.com/bliki/TestPyramid.html
