@@ -1,6 +1,6 @@
 # Integration Tests using docker-compose
 
-Writing automated tests is an essential part of the development process but is not unusual to find codebases with little or no test coverage. Comparing to unit tests, the integration tests brings even more challenges as it gets the same results running in different OSs (different developer machines and CI pipelines).
+Writing automated tests is an essential part of the development process but is not unusual to find codebases with little or no test coverage. Comparing to unit tests, the integration tests brings even more challenges as it gets the same results running in different OS's (different developer machines and CI pipelines).
 
 ## What are Integration Tests?
 
