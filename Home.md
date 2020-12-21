@@ -57,7 +57,7 @@ services:
 
 The `timesheets-api` container is start up with a `dotnet run`. The `integration-tests` has a more complicated command. The script `wait-for-it.sh` keeps checking if the provided port of the service (sql-server-database:1433) is available. Once it gets the right response the `dotnet test` run executing the tests.
 
-The `sql-server-database`, as the name says, works as the containerized database to run the API pointing to the database (environment as code), or as a test database. The image is a SQL Server (`mssql/server`).
+The `sql-server-database`, as the name says, works as the containerized database to run the API pointing to the database (environment as code), or as a test database. The image is a SQL Server (`mssql/server`). Also we need to configure the database service in the compose file to expose the `1433` port and bind it in the host's same port.
 
 ```yml
   sql-server-database:
@@ -80,7 +80,7 @@ The database connection string is created on the `appsettings.json`:
   ...
 }
 ```
-As you can see, our application will point to a localhost database when running, then we need to configure the database service in `docker-file` to expose the `1433` port and bind it in the host's same port. Besides, it's important to override the connection string to work on [containers network](https://docs.docker.com/network/), which was done in the environment step of `integration-tests` and `timesheets-api`. We chose an approach that uses only one `appsettings.json` and many overrides. That approach helps developers to avoid spreading `appsettings.json` files along with the code (which we consider a code smell) and even if the developer chooses to use different `.env` files in `docker-compose` environment step, they are going to be centralized in the same place in the folder's hierarchy.
+As you can see, our application will point to a localhost database when running. It's important to override the connection string to work on [containers network](https://docs.docker.com/network/), which was done in the environment step of `integration-tests` and `timesheets-api`. We chose an approach that uses only one `appsettings.json` and many overrides. That approach helps developers to avoid spreading `appsettings.json` files along with the code (which we consider a code smell) and even if the developer chooses to use different `.env` files in `docker-compose` environment step, they are going to be centralized in the same place in the folder's hierarchy.
 
 To run the project locally, if you want to debug in your favorite IDE, for example, you only need to up SQL Server: `docker-compose up -d sql-server-database`. Otherwise, if you want to run an environment as code approach, run in your bash: `docker-compose up -d timesheets-api`, that command will initialize the database (SqlServer) and the API on docker. Finally, if you want to run the integration tests, run this command: `docker-compose up integration-tests`, that command will up the .Net 5.0 and SQL Server images, will run tests and in the end will down them.
 
