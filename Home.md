@@ -4,7 +4,7 @@ Writing automated tests is an essential part of the development process but is n
 
 ## What are Integration Tests?
 
-In this article, we are considering integration tests as a specialized type of automated tests where software functionality is combined and tested as a group. Integration tests (also called service tests) are at the middle of the test pyramid and their purpose is to verify that separately develop modules work together properly.
+In this article, we are considering integration tests as a specialized type of automated tests where software functionality is combined and tested as a group. Integration tests (also called service tests) are at the middle of the test pyramid and their purpose is to verify that separately develop modules work together properly. As opposed to unit tests, integration tests can depend on databases and external apis.
 
 ## Integration tests in .NET 5
 
@@ -13,24 +13,8 @@ The framework makes available great possibilities in terms of integration tests.
 ## Using docker and docker-compose
 
 We chose a TimeSheet application as an example for this article. In that application, the employee of a fictional company will submit worked hours throughout the week. The API layers are separated by folders and there are only two `.csproj` files, one for API and the other for the tests.
-The `docker-compose` starts three containers: `timesheets-api`, `sql-server-database` and `integration-tests`. The first and third ones are the same image (`dotnet/sdk:5.0`), `timesheets-api` to run the API inside the container and the `integration-tests` to go up, run tests and get down. Lastly, the `sql-server-database`, as the name says, works as the containerized database to run the API pointing to the database (environment as code), or as a test database, the image is a SQL Server (`mssql/server`). Bellow, important application settings files, first the `appsettings.json`:
 
-```json
-{
-  "ConnectionStrings": {
-    "TimeSheetContext": "Data Source=localhost; Initial Catalog=TimeSheets; User Id=sa; Password=1AvenueCodePassword*"
-  },
-  "Logging": {
-    "LogLevel": {
-      "Default": "Information",
-      "Microsoft": "Warning",
-      "Microsoft.Hosting.Lifetime": "Information"
-    }
-  },
-  "AllowedHosts": "*"
-}
-```
-As you can see, our application will point to a localhost database when running, then we need to configure the database service in `docker-file` to expose the `1433` port and bind it in the host's same port:
+The `docker-compose` starts three containers: `timesheets-api`, `sql-server-database` and `integration-tests`. The first and third ones are the same image (`dotnet/sdk:5.0`), `timesheets-api` to run the API inside the container and the `integration-tests` to go up, run tests and get down. Both services configuration map host [volumes](https://docs.docker.com/storage/volumes/) to be used inside the containers. This setting allows the container to use the source code implemented on the host machine.
 
 ```yml
 version: "3.4"
@@ -48,14 +32,7 @@ services:
     command: "dotnet run"
     ports:
       - "8001:8081"
-  sql-server-database:
-    container_name: sql-server-database
-    image: mcr.microsoft.com/mssql/server
-    environment:
-      SA_PASSWORD: 1AvenueCodePassword*
-      ACCEPT_EULA: "Y"
-    ports:
-      - "1433:1433"
+  
   integration-tests:
     container_name: integration-tests
     image: mcr.microsoft.com/dotnet/sdk:5.0
@@ -77,7 +54,33 @@ services:
     depends_on:
       - sql-server-database
 ```
-Besides, it's important to override the connection string to work on [containers network](https://docs.docker.com/network/), which was done in the environment step of `integration-tests` and `timesheets-api`. We chose an approach that uses only one `appsettings.json` and many overrides. That approach helps developers to avoid spreading `appsettings.json` files along with the code (which we consider a code smell) and even if the developer chooses to use different `.env` files in `docker-compose` environment step, they are going to be centralized in the same place in the folder's hierarchy.
+
+The `timesheets-api` container is start up with a `dotnet run`. The `integration-tests` has a more complicated command. The script `wait-for-it.sh` keeps checking if the provided port of the service (sql-server-database:1433) is available. Once it gets the right response the `dotnet test` run executing the tests.
+
+The `sql-server-database`, as the name says, works as the containerized database to run the API pointing to the database (environment as code), or as a test database. The image is a SQL Server (`mssql/server`).
+
+```yml
+  sql-server-database:
+    container_name: sql-server-database
+    image: mcr.microsoft.com/mssql/server
+    environment:
+      SA_PASSWORD: 1AvenueCodePassword*
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+```
+
+The database connection string is created on the `appsettings.json`:
+
+```json
+{
+  "ConnectionStrings": {
+    "TimeSheetContext": "Data Source=localhost; Initial Catalog=TimeSheets; User Id=sa; Password=1AvenueCodePassword*"
+  },
+  ...
+}
+```
+As you can see, our application will point to a localhost database when running, then we need to configure the database service in `docker-file` to expose the `1433` port and bind it in the host's same port. Besides, it's important to override the connection string to work on [containers network](https://docs.docker.com/network/), which was done in the environment step of `integration-tests` and `timesheets-api`. We chose an approach that uses only one `appsettings.json` and many overrides. That approach helps developers to avoid spreading `appsettings.json` files along with the code (which we consider a code smell) and even if the developer chooses to use different `.env` files in `docker-compose` environment step, they are going to be centralized in the same place in the folder's hierarchy.
 
 To run the project locally, if you want to debug in your favorite IDE, for example, you only need to up SQL Server: `docker-compose up -d sql-server-database`. Otherwise, if you want to run an environment as code approach, run in your bash: `docker-compose up -d timesheets-api`, that command will initialize the database (SqlServer) and the API on docker. Finally, if you want to run the integration tests, run this command: `docker-compose up integration-tests`, that command will up the .Net 5.0 and SQL Server images, will run tests and in the end will down them.
 
