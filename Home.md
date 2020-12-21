@@ -57,7 +57,7 @@ services:
 
 The `timesheets-api` container is start up with a `dotnet run`. The `integration-tests` has a more complicated command. The script `wait-for-it.sh` keeps checking if the provided port of the service (sql-server-database:1433) is available. Once it gets the right response the `dotnet test` run executing the tests.
 
-The `sql-server-database`, as the name says, works as the containerized database to run the API pointing to the database (environment as code), or as a test database. The image is a SQL Server (`mssql/server`). Also we need to configure the database service in the compose file to expose the `1433` port and bind it in the host's same port.
+The `sql-server-database`, as the name says, works as the containerized database to run the API pointing to the database (environment as code), or as a test database. The image is a SQL Server (`mssql/server`). Also, we need to configure the database service in the compose file to expose the `1433` port and bind it in the host's same port.
 
 ```yml
   sql-server-database:
