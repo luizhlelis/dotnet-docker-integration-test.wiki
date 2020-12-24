@@ -124,6 +124,9 @@ It is also possible to expand the logs to see the details. If a test fails we ca
 ![Detailed Tests results](https://raw.githubusercontent.com/luizhlelis/dotnet-docker-integration-test/master/docs/wiki-images/tests-results.png)
 
 ## Conclusion
+This tutorial demonstrates how to run integration tests using the new .Net 5, containers with Docker Compose and Github actions for a Continuous Integration.
+It is helpful to test the application from a request to a database persistence.
+This approach can also be appled using other technolgies rather than .Net and Github actions.
 
 ## References
 
