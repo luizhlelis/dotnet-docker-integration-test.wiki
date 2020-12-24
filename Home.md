@@ -125,6 +125,7 @@ It is also possible to expand the logs to see the details. If a test fails we ca
 
 ## Conclusion
 Integration tests with `docker-compose` is a very nice replacement option to in-memory databases. The article showed in a quickly and easy way how to configure a production ready integration test approach.
+
 Therefore, this tutorial demonstrated how to run integration tests using the new .Net 5, containers with `docker-compose` and `github actions` for a Continuous Integration. It's helpful to test the application from a request to a database persistence and this approach can also be applied using other technologies rather than .Net and `github actions`.
 
 ## References
