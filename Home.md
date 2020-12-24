@@ -130,6 +130,8 @@ Therefore, this tutorial demonstrated how to run integration tests using the new
 
 Check out more about integration tests in ASP.NET Core [here](https://docs.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-5.0), and tell us how this approach works for you in the comments below!
 
+*Post writen in partership with [Alvaro Kramer](https://github.com/alvarokramer), [Rafael Miranda](https://github.com/rafaelpadovezi) and [Stefano Bretas](https://github.com/sbpietro)
+
 ## References
 
 * https://martinfowler.com/bliki/IntegrationTest.html
