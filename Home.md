@@ -12,7 +12,7 @@ The framework makes available great possibilities in terms of integration tests.
 
 ## Using docker and docker-compose
 
-We chose a TimeSheet application as an example for this article. In that application, the employee of a fictional company will submit worked hours throughout the week. The API layers are separated by folders and there are only two `.csproj` files, one for API and the other for the tests.
+We chose a TimeSheet application as an example for this article. In that application, the employee of a fictional company will submit worked hours throughout the week. The API layers are separated by folders and there are only two `.csproj` files, one for API and the other for the tests. The [code](https://github.com/luizhlelis/dotnet-docker-integration-test/) is hosted on github.
 
 The `docker-compose` starts three containers: `timesheets-api`, `sql-server-database` and `integration-tests`. The first and third ones are the same image (`dotnet/sdk:5.0`), `timesheets-api` to run the API inside the container and the `integration-tests` to go up, run tests and get down. Both services configuration map host [volumes](https://docs.docker.com/storage/volumes/) to be used inside the containers. This setting allows the container to use the source code implemented on the host machine.
 
