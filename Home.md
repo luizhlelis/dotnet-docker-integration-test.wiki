@@ -128,6 +128,8 @@ Integration tests with `docker-compose` is a very nice replacement option to in-
 
 Therefore, this tutorial demonstrated how to run integration tests using the new .Net 5, containers with `docker-compose` and `github actions` for a Continuous Integration. It's helpful to test the application from a request to a database persistence and this approach can also be applied using other technologies rather than .Net and `github actions`.
 
+Check out more about integration tests [here](https://docs.microsoft.com/pt-br/aspnet/core/test/integration-tests?view=aspnetcore-5.0), and tell us how this approach works for you in the comments below!
+
 ## References
 
 * https://martinfowler.com/bliki/IntegrationTest.html
